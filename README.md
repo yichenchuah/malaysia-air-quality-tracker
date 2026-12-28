@@ -22,6 +22,7 @@ Requires **Python 3** (no external packages needed).
    ```bash
    git clone https://github.com/yichenchuah/malaysia-air-quality-tracker.git
    cd malaysia-air-quality-tracker
+   python air_quality_tracker.py
 
 ## Sample Output
 
@@ -39,7 +40,7 @@ Loaded ... monthly PM2.5 records.
 ...
 
 Enter a year to inspect its monthly alerts (or press Enter to exit): 
-
+```
 ## What I Learned
 - Setting up Python locally on Windows and adding the Python commands folder to my system PATH so I could run scripts directly from Command Prompt.
 - Fetching and cleaning real-world government CSV data from OpenDOSM—filtering for PM2.5, skipping empty or missing entries, and converting string values into numbers before calculating averages and rankings.
