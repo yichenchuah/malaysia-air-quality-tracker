@@ -20,5 +20,5 @@ Requires **Python 3** (no external packages needed).
 
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/malaysia-air-quality-tracker.git
+   git clone https://github.com/yichenchuah/malaysia-air-quality-tracker.git
    cd malaysia-air-quality-tracker
