@@ -29,17 +29,25 @@ Requires **Python 3** (no external packages needed).
 ```text
 Fetching official OpenDOSM air pollution data...
 
-Loaded ... monthly PM2.5 records.
+Loaded 84 monthly PM2.5 records.
 
 === Yearly Average PM2.5 (µg/m³) ===
-2017: ... µg/m³  |  ...
-...
+2018: 16.25 µg/m³  |  Moderate (Sensitive groups take care)
+2019: 20.49 µg/m³  |  Moderate (Sensitive groups take care)
+2020: 12.29 µg/m³  |  Moderate (Sensitive groups take care)
+2021: 12.94 µg/m³  |  Moderate (Sensitive groups take care)
+2022: 12.26 µg/m³  |  Moderate (Sensitive groups take care)
+2023: 15.15 µg/m³  |  Moderate (Sensitive groups take care)
+2024: 14.10 µg/m³  |  Moderate (Sensitive groups take care)
 
 === Top 5 Worst Recorded Months (PM2.5) ===
-1. ...: ... µg/m³  |  ...
-...
+1. 2019-09-01: 52.86 µg/m³  |  ALERT: Unhealthy - Limit outdoor activity
+2. 2019-08-01: 31.74 µg/m³  |  Moderate (Sensitive groups take care)
+3. 2018-08-01: 25.84 µg/m³  |  Moderate (Sensitive groups take care)
+4. 2019-03-01: 23.17 µg/m³  |  Moderate (Sensitive groups take care)
+5. 2023-10-01: 20.86 µg/m³  |  Moderate (Sensitive groups take care)
 
-Enter a year to inspect its monthly alerts (or press Enter to exit): 
+Enter a year to inspect its monthly alerts (or press Enter to exit):
 ```
 ## What I Learned
 - Setting up Python locally on Windows and adding the Python commands folder to my system PATH so I could run scripts directly from Command Prompt.
