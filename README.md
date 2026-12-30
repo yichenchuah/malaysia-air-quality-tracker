@@ -47,7 +47,21 @@ Loaded 84 monthly PM2.5 records.
 4. 2019-03-01: 23.17 µg/m³  |  Moderate (Sensitive groups take care)
 5. 2023-10-01: 20.86 µg/m³  |  Moderate (Sensitive groups take care)
 
-Enter a year to inspect its monthly alerts (or press Enter to exit):
+Enter a year to inspect its monthly alerts (or press Enter to exit): 2024 (example)
+
+--- Monthly Breakdown for 2024 ---
+2024-01-01: 10.43 µg/m³  ->  Good
+2024-02-01: 12.75 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-03-01: 14.63 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-04-01: 14.74 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-05-01: 14.54 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-06-01: 15.27 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-07-01: 15.63 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-08-01: 17.74 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-09-01: 15.21 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-10-01: 14.40 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-11-01: 12.33 µg/m³  ->  Moderate (Sensitive groups take care)
+2024-12-01: 11.54 µg/m³  ->  Good
 ```
 ## What I Learned
 - Setting up Python locally on Windows and adding the Python commands folder to my system PATH so I could run scripts directly from Command Prompt.
