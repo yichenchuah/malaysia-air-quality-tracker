@@ -2,7 +2,7 @@ import csv
 import urllib.request
 from collections import defaultdict
 
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import Ridge
 
 # Official OpenDOSM Monthly Air Pollution CSV URL (CC BY 4.0)
 DATA_URL = "https://storage.data.gov.my/environment/air_pollution.csv"
@@ -54,7 +54,7 @@ def get_health_alert(pm25_value):
 
 
 def forecast_next_month(records):
-    """Trains a scikit-learn gradient boosting regressor on lagged PM2.5 values."""
+    """Trains a scikit-learn Ridge regressor on lagged PM2.5 values and month."""
     values = [r["concentration"] for r in records]
     months = [r["month"] for r in records]
 
@@ -70,7 +70,7 @@ def forecast_next_month(records):
         X.append([values[i - 1], values[i - 2], values[i - 3], months[i]])
         y.append(values[i])
 
-    model = HistGradientBoostingRegressor(random_state=42)
+    model = Ridge(alpha=1.0, random_state=42)
     model.fit(X, y)
 
     last_date = records[-1]["date"]
@@ -88,9 +88,10 @@ def forecast_next_month(records):
     status = get_health_alert(predicted_pm25)
 
     print("\n=== AI Forecast: Next Month PM2.5 ===")
+    print(f"Trained on {len(X)} monthly samples from OpenDOSM")
     print(f"Last recorded month: {last_date} ({values[-1]:.2f} µg/m³)")
     print(f"Predicted for {next_label}: {predicted_pm25:.2f} µg/m³  |  {status}")
-    print("(Model: HistGradientBoostingRegressor using past 3 months + target month)")
+    print("(Model: Ridge regression using past 3 months + target month)")
 
     while True:
         choice = input("\nTry a custom AI 'what-if' forecast? (y/n): ").strip().lower()
