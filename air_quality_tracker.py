@@ -118,4 +118,42 @@ def main():
         print("No PM2.5 records found. Check your internet connection or column names.")
         return
 
-    print(f"\nLoaded {len(records)} monthly PM2.5 records.\
+    print(f"\nLoaded {len(records)} monthly PM2.5 records.\n")
+
+    # 1. Calculate yearly averages
+    yearly_totals = defaultdict(list)
+    for r in records:
+        yearly_totals[r["year"]].append(r["concentration"])
+
+    print("=== Yearly Average PM2.5 (µg/m³) ===")
+    for year in sorted(yearly_totals.keys()):
+        values = yearly_totals[year]
+        avg = sum(values) / len(values)
+        status = get_health_alert(avg)
+        print(f"{year}: {avg:.2f} µg/m³  |  {status}")
+
+    # 2. Find the top 5 worst months on record
+    top_5_worst = sorted(records, key=lambda x: x["concentration"], reverse=True)[:5]
+
+    print("\n=== Top 5 Worst Recorded Months (PM2.5) ===")
+    for i, r in enumerate(top_5_worst, start=1):
+        status = get_health_alert(r["concentration"])
+        print(f"{i}. {r['date']}: {r['concentration']:.2f} µg/m³  |  {status}")
+
+    # 3. AI forecast for the next month + optional what-if mode
+    forecast_next_month(records)
+
+    # 4. Simple interactive lookup by year
+    choice = input("\nEnter a year to inspect its monthly alerts (or press Enter to exit): ").strip()
+    if choice in yearly_totals:
+        print(f"\n--- Monthly Breakdown for {choice} ---")
+        for r in records:
+            if r["year"] == choice:
+                status = get_health_alert(r["concentration"])
+                print(f"{r['date']}: {r['concentration']:.2f} µg/m³  ->  {status}")
+    elif choice != "":
+        print(f"No data found for year {choice}.")
+
+
+if __name__ == "__main__":
+    main()
