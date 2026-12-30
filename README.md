@@ -22,7 +22,7 @@ Requires **Python 3** and `scikit-learn`.
 
 1. Clone this repository and install dependencies:
    ```bash
-   git clone [https://github.com/yichenchuah/malaysia-air-quality-tracker.git](https://github.com/yichenchuah/malaysia-air-quality-tracker.git)
+   git clone https://github.com/yichenchuah/malaysia-air-quality-tracker.git
    cd malaysia-air-quality-tracker
    pip install scikit-learn
    ```
@@ -32,7 +32,7 @@ Requires **Python 3** and `scikit-learn`.
    ```
 ## Sample Output
 
-   ```text
+```text
 Fetching official OpenDOSM air pollution data...
 
 Loaded 84 monthly PM2.5 records.
@@ -59,15 +59,15 @@ Predicted for 2025-01-01: 13.75 µg/m³  |  Moderate (Sensitive groups take care
 (Model: Ridge regression using past 3 months + target month)
 
 Try a custom AI 'what-if' forecast? (y/n): y
-  PM2.5 for 1 month ago (µg/m³): 16 (example)
-  PM2.5 for 2 months ago (µg/m³): 14 (example)
-  PM2.5 for 3 months ago (µg/m³): 12 (example)
-  Target month (1-12): 7 (example)
+  PM2.5 for 1 month ago (µg/m³): 16
+  PM2.5 for 2 months ago (µg/m³): 14
+  PM2.5 for 3 months ago (µg/m³): 12
+  Target month (1-12): 7
   -> AI Prediction: 15.61 µg/m³  |  Moderate (Sensitive groups take care)
 
 Try a custom AI 'what-if' forecast? (y/n): n
 
-Enter a year to inspect its monthly alerts (or press Enter to exit): 2024 (example)
+Enter a year to inspect its monthly alerts (or press Enter to exit): 2024
 
 --- Monthly Breakdown for 2024 ---
 2024-01-01: 10.43 µg/m³  ->  Good
