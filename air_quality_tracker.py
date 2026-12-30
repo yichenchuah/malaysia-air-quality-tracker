@@ -92,6 +92,24 @@ def forecast_next_month(records):
     print(f"Predicted for {next_label}: {predicted_pm25:.2f} µg/m³  |  {status}")
     print("(Model: HistGradientBoostingRegressor using past 3 months + target month)")
 
+    while True:
+        choice = input("\nTry a custom AI 'what-if' forecast? (y/n): ").strip().lower()
+        if choice != "y":
+            break
+        try:
+            m1 = float(input("  PM2.5 for 1 month ago (µg/m³): "))
+            m2 = float(input("  PM2.5 for 2 months ago (µg/m³): "))
+            m3 = float(input("  PM2.5 for 3 months ago (µg/m³): "))
+            target_m = int(input("  Target month (1-12): "))
+            if not 1 <= target_m <= 12:
+                print("  Please enter a month between 1 and 12.")
+                continue
+
+            pred = max(0.0, float(model.predict([[m1, m2, m3, target_m]])[0]))
+            print(f"  -> AI Prediction: {pred:.2f} µg/m³  |  {get_health_alert(pred)}")
+        except ValueError:
+            print("  Please enter valid numbers.")
+
 
 def main():
     records = fetch_air_quality_data(DATA_URL)
@@ -100,42 +118,4 @@ def main():
         print("No PM2.5 records found. Check your internet connection or column names.")
         return
 
-    print(f"\nLoaded {len(records)} monthly PM2.5 records.\n")
-
-    # 1. Calculate yearly averages
-    yearly_totals = defaultdict(list)
-    for r in records:
-        yearly_totals[r["year"]].append(r["concentration"])
-
-    print("=== Yearly Average PM2.5 (µg/m³) ===")
-    for year in sorted(yearly_totals.keys()):
-        values = yearly_totals[year]
-        avg = sum(values) / len(values)
-        status = get_health_alert(avg)
-        print(f"{year}: {avg:.2f} µg/m³  |  {status}")
-
-    # 2. Find the top 5 worst months on record
-    top_5_worst = sorted(records, key=lambda x: x["concentration"], reverse=True)[:5]
-
-    print("\n=== Top 5 Worst Recorded Months (PM2.5) ===")
-    for i, r in enumerate(top_5_worst, start=1):
-        status = get_health_alert(r["concentration"])
-        print(f"{i}. {r['date']}: {r['concentration']:.2f} µg/m³  |  {status}")
-
-    # 3. AI forecast for the next month
-    forecast_next_month(records)
-
-    # 4. Simple interactive lookup by year
-    choice = input("\nEnter a year to inspect its monthly alerts (or press Enter to exit): ").strip()
-    if choice in yearly_totals:
-        print(f"\n--- Monthly Breakdown for {choice} ---")
-        for r in records:
-            if r["year"] == choice:
-                status = get_health_alert(r["concentration"])
-                print(f"{r['date']}: {r['concentration']:.2f} µg/m³  ->  {status}")
-    elif choice != "":
-        print(f"No data found for year {choice}.")
-
-
-if __name__ == "__main__":
-    main()
+    print(f"\nLoaded {len(records)} monthly PM2.5 records.\
